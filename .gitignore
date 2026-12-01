@@ -1,0 +1,17 @@
+# Configuración con la llave del sello y las contraseñas de la BD (ver model/config.ejemplo.php)
+model/config.php
+
+# Respaldos de la base de datos con datos reales
+instalar/respaldo_*.sql
+*.sql.bak
+
+# Paquete generado para subir al hosting (instalar/preparar_hosting.ps1)
+publicar/
+
+# Herramientas locales
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+__pycache__/

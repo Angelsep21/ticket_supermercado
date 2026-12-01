@@ -1,0 +1,85 @@
+== Funciones de formato ==
+  [OK]    folio(15) = T-000015
+  [OK]    idDesdeFolio("T-000015") = 15
+  [OK]    dinero(1234.5) = $1,234.50
+  [OK]    desgloseIVA(116) = 100 + 16
+  [OK]    subtotal + IVA = total (99.99)
+== Venta en efectivo (sin ofertas: pan y huevo) ==
+  [OK]    se crea la venta
+  [OK]    total = 2 x 64.00 + 46.00 = 174.00
+  [OK]    subtotal + IVA = total
+  [OK]    cambio = 200 - 174 = 26.00
+  [OK]    3 artículos
+  [OK]    2 renglones de detalle
+  [OK]    stock de huevo baja en 2
+  [OK]    stock de pan baja en 1
+== Venta con tarjeta ==
+  [OK]    pago con tarjeta = total exacto
+  [OK]    cajero en el ticket
+== Validaciones (no deben registrar nada) ==
+  [OK]    carrito vacío
+  [OK]    pago insuficiente
+  [OK]    stock insuficiente
+  [OK]    cantidad cero
+  [OK]    cantidad negativa
+  [OK]    producto inexistente
+  [OK]    método de pago inválido
+  [OK]    no se registraron ventas fallidas
+  [OK]    el stock no cambió (rollback)
+== Ofertas ==
+  [OK]    10% de 2 x 28.50 = 5.70
+  [OK]    3x2 con 3 piezas de 14.50 = 14.50
+  [OK]    3x2 con 5 piezas: solo un grupo
+  [OK]    3x2 con 2 piezas: sin descuento
+  [OK]    precio especial 59 en 69 x 2 = 20
+  [OK]    precio especial mayor al normal no descuenta
+  [OK]    se elige la oferta que más ahorra (2x1 > 10%)
+  [OK]    descuento total = 14.50 + 5.70 = 20.20
+  [OK]    total = 43.50 + 57.00 - 20.20 = 80.30
+  [OK]    la oferta queda en el renglón
+  [OK]    oferta fuera de fecha no se aplica
+== XML sellado y validación de apócrifos ==
+  [OK]    la venta tiene UUID, XML y sello
+  [OK]    ticket recién emitido es auténtico
+  [OK]    su XML es auténtico
+  [OK]    XML con total alterado es apócrifo
+  [OK]    XML con cantidad alterada es apócrifo
+  [OK]    XML con UUID inventado es apócrifo
+  [OK]    texto que no es XML es apócrifo
+  [OK]    QR original es auténtico
+  [OK]    QR leído sin saltos de línea es auténtico
+  [OK]    QR con total cambiado es apócrifo
+  [OK]    QR con sello cambiado es apócrifo
+  [OK]    QR con UUID inexistente es apócrifo
+  [OK]    QR anterior con URL sigue siendo auténtico
+  [OK]    venta alterada en la BD es apócrifa
+== Clientes ==
+  [OK]    el QR del cliente se reconoce
+  [OK]    código inválido no encuentra cliente
+  [OK]    venta de autoservicio ligada al cliente
+== Cliente nuevo registrado en caja al pagar ==
+  [OK]    la venta queda ligada al cliente nuevo
+  [OK]    el cliente nuevo es rol cliente, sin correo y con su QR
+  [OK]    su QR lo reconoce en la siguiente compra
+  [OK]    su contraseña aleatoria no permite entrar vacío
+  [OK]    el QR de su ficha no muestra correo vacío
+  [OK]    teléfono repetido: pide escanear su QR
+  [OK]    correo repetido: pide escanear su QR
+  [OK]    cliente nuevo sin nombre se rechaza
+  [OK]    correo inválido se rechaza
+  [OK]    si el pago no alcanza, el cliente nuevo no se registra
+  [OK]    solo se agregó un cliente en total
+  [OK]    extraerCodigoProducto lee la URL del QR anterior
+== Código QR (texto legible sin internet) ==
+  [OK]    la matriz QR es cuadrada
+  [OK]    el QR del ticket trae folio, total y UUID en texto
+  [OK]    el QR del ticket no es una URL
+  [OK]    el QR del producto trae nombre y precio
+  [OK]    la caja reconoce el código del QR del producto
+  [OK]    …también sin saltos de línea
+  [OK]    el QR personal trae el nombre del cliente
+  [OK]    el QR personal se reconoce en caja
+  [OK]    el QR de la ficha del cliente da su número
+  [OK]    el QR de la ficha no trae el código secreto
+
+Resultado: 74 pasadas, 0 fallidas

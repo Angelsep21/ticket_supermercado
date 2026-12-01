@@ -1,0 +1,27 @@
+Pruebas E2E: 25 pasadas, 0 fallidas
+
+[OK] Sin sesión redirige al login  ->  01_login.png
+[OK] Contraseña incorrecta muestra error  ->  02_login_error.png
+[OK] Login de administrador abre la caja  ->  03_caja_admin.png
+[OK] Filtro por categoría y búsqueda  ->  04_filtro_categoria_lacteos.png
+[OK] Agregar productos calcula subtotal, IVA y total  ->  05_carrito_con_productos.png
+[OK] Botones + / − modifican la cantidad  ->  06_cantidades_mas_menos.png
+[OK] Pago insuficiente bloquea el cobro  ->  07_pago_insuficiente.png
+[OK] Pago suficiente calcula el cambio  ->  08_pago_con_cambio.png
+[OK] Cobrar genera el ticket con QR  ->  09_ticket_generado.png
+[OK] Detalle del ticket (acercamiento)  ->  10_ticket_detalle.png
+[OK] Ticket PDF de 80 mm con total correcto  ->  11_ticket_pdf_80mm.png + ticket_T-000001.pdf
+[OK] Lector de código de barras (Enter) agrega el producto  ->  12_lector_codigo_barras.png
+[OK] Venta con tarjeta (sin cambio)  ->  13_pago_con_tarjeta.png
+[OK] El servidor rechaza una venta sin stock  ->  15_validacion_stock_servidor.png
+[OK] Historial muestra 2 tickets y venta total $244.00  ->  16_historial_tickets.png
+[OK] El stock se descontó tras la venta (leche 60 → 58)  ->  17_productos_stock_descontado.png
+[OK] Agregar producto  ->  18_producto_formulario_alta.png
+[OK] Código de barras duplicado es rechazado  ->  20_producto_codigo_duplicado.png
+[OK] Editar producto (precio 89.90 → 94.50)  ->  21_producto_editar.png
+[OK] El producto nuevo aparece en la caja  ->  22_producto_nuevo_en_caja.png
+[OK] Eliminar producto  ->  23_producto_eliminado.png
+[OK] Cajero no ve el menú Productos  ->  24_caja_cajero.png
+[OK] Cajero no puede entrar a productos.php  ->  25_cajero_sin_permiso.png
+[OK] Ticket inexistente muestra mensaje  ->  26_ticket_inexistente.png
+[OK] Vista móvil sin scroll horizontal  ->  27_movil_ticket.png
